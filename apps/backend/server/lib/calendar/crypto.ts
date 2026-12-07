@@ -7,7 +7,7 @@ const IV_BYTES = 12;
 
 /**
  * A refresh token is a standing grant to someone's whole calendar, so it never sits in the
- * database in the clear — not in a Neon backup, not in drizzle studio.
+ * database in the clear — not in a database backup, not in drizzle studio.
  */
 function loadKey(): Buffer {
   const key = Buffer.from(env.TOKEN_ENCRYPTION_KEY, "base64");

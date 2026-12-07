@@ -48,7 +48,6 @@ export class ProviderAccountService {
       updatedAt: new Date(),
     };
 
-    // neon-http has no transactions, so the upsert has to be the single statement it already is.
     const [account] = await db
       .insert(providerAccounts)
       .values(values)
