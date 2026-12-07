@@ -28,7 +28,7 @@ directly — see [Connecting an assistant (MCP)](#connecting-an-assistant-mcp).
 | `apps/frontend`       | SvelteKit app (static SPA), shipped to iOS inside a Capacitor webview  |
 | `apps/frontend/ios`   | Everything Apple: the committed Xcode project, BalanceKit, fastlane    |
 | `apps/frontend/src-tauri` | The macOS shell: the menu bar item and the window around the SPA  |
-| `apps/backend`        | Nitro JSON API over Postgres (Neon) with Drizzle                       |
+| `apps/backend`        | Nitro JSON API over Postgres with Drizzle                              |
 | `@elumixor/synced`     | The optimistic write queue both halves speak — records, retries, undo  |
 
 Auth is Clerk on both sides; the frontend sends its session token to `/mobile/*`.
@@ -188,7 +188,7 @@ an API prefix answers with the app shell, and the client router takes it from th
 A push to `main` runs CI (`.github/workflows/ci.yml`: lint, types, then `devkit deploy:aws`) and
 lands on production at https://balance.desk.atmagaming.com. The stage's variables live in SSM
 (`devkit cloud env ls`); migrations run before the new version takes traffic (`predeploy`).
-The database is the Neon project `balance` (eu-central-1) in our own Neon org.
+The database is `balance` on the box's apps Postgres (`db.desk.atmagaming.com:5434`, role `balance_app`).
 
 `bun run deploy` still ships production straight from a laptop (see "Releasing"), which is what a
 release with a new Mac app in it has to be — a Linux build container cannot make one.
