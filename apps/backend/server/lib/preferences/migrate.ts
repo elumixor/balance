@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   accountsSchema,
+  aiSchema,
   cardSchema,
   integrationsSchema,
   type Preferences,
@@ -11,6 +12,7 @@ import {
 } from "./schema";
 
 const DEFAULTS: Preferences = {
+  ai: { provider: "off" },
   reminders: { enabled: true, leadMinutes: 5, useCalendarReminders: true, leaveInTime: true, sound: true },
   travel: { locations: [], defaultLocationId: null, modes: ["transit", "drive"], bufferMinutes: 5 },
   sessions: {
@@ -45,6 +47,7 @@ const storedSchema = z.object({
   zones: zonesSchema.partial().optional(),
   card: cardSchema.partial().optional(),
   integrations: integrationsSchema.partial().optional(),
+  ai: aiSchema.optional(),
   accounts: accountsSchema.partial().optional(),
 });
 
@@ -68,6 +71,7 @@ export function merge(stored: unknown): Preferences {
 
   return {
     reminders: { ...DEFAULTS.reminders, ...value.reminders },
+    ai: value.ai ?? DEFAULTS.ai,
     travel,
     sessions: { ...DEFAULTS.sessions, ...value.sessions },
     zones: { ...DEFAULTS.zones, ...value.zones },

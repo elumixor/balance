@@ -59,6 +59,7 @@ export async function sessionCopyFor(userId: string, day: Day, input: CopyInput,
 
   const copy =
     (await generate(
+      userId,
       shaped,
       previous.map((row) => row.title),
     )) ?? fallback(shaped);
@@ -86,11 +87,15 @@ async function recent(userId: string, day: Day): Promise<{ angle: Angle | null; 
   });
 }
 
-async function generate(input: CopyInput, previousTitles: string[]): Promise<SessionCopy | null> {
+async function generate(userId: string, input: CopyInput, previousTitles: string[]): Promise<SessionCopy | null> {
   const angle = pickAngle(input);
   // A model that is down, rate-limited or slow must not cost the user their reminder: `ask`
   // reports the failure and answers null, and the fallback stands in.
-  const object = await ask({ schema: copySchema, system: SYSTEM, prompt: promptFor(input, angle, previousTitles) });
+  const object = await ask(userId, {
+    schema: copySchema,
+    system: SYSTEM,
+    prompt: promptFor(input, angle, previousTitles),
+  });
   return object ? { ...object, generated: true, angle } : null;
 }
 

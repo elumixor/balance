@@ -11,6 +11,7 @@ export const getPreferences = () => callApi(api.preferences.$get()).then((r) => 
 
 /** One section at a time, one setting at a time — the panel has no Save button. */
 export const updatePreferences = (patch: {
+  ai?: StoredPreferences["ai"];
   reminders?: Partial<StoredPreferences["reminders"]>;
   travel?: Partial<StoredPreferences["travel"]>;
   sessions?: Partial<StoredPreferences["sessions"]>;

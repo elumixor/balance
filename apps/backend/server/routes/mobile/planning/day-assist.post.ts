@@ -22,8 +22,8 @@ export default authed(
       final: z.boolean(),
     },
   },
-  async ({ body }) => {
-    const plan = await assistDayPlan({ ...body, label: `${body.weekday} ${body.day}` });
+  async ({ body, user }) => {
+    const plan = await assistDayPlan(user.id, { ...body, label: `${body.weekday} ${body.day}` });
     return plan ? { available: true as const, plan } : { available: false as const, plan: null };
   },
 );

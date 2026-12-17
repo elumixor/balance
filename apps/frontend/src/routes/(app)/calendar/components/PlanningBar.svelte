@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
+  import { preferences } from "$lib/account/preferences.svelte";
   import { Button, Popover, PopoverItem, StarBurst, StarCount } from "$lib/components";
   import { planMode } from "$lib/planning/plan-mode.svelte";
   import { BedDouble, LogOut, MoreHorizontal, Sparkles } from "lucide-svelte";
@@ -94,15 +95,17 @@
           </Button>
         {/snippet}
         {#snippet content(closeMenu)}
-          <PopoverItem
-            label="Plan with AI"
-            onclick={() => {
-              closeMenu();
-              planMode.showAssist = true;
-            }}
-          >
-            {#snippet icon()}<Sparkles size={14} />{/snippet}
-          </PopoverItem>
+          {#if preferences.aiProvider !== "off"}
+            <PopoverItem
+              label="Plan with AI"
+              onclick={() => {
+                closeMenu();
+                planMode.showAssist = true;
+              }}
+            >
+              {#snippet icon()}<Sparkles size={14} />{/snippet}
+            </PopoverItem>
+          {/if}
           <PopoverItem
             label="Make it a rest day"
             onclick={() => {

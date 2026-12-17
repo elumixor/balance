@@ -103,6 +103,7 @@ export interface AccountsPrefs {
 }
 
 export interface StoredPreferences {
+  ai: { provider: "openai" | "claude" | "off" };
   reminders: RemindersPrefs;
   travel: TravelPrefs;
   sessions: SessionsPrefs;
@@ -116,6 +117,7 @@ export interface StoredPreferences {
 export const DEFAULT_PREFERENCES: StoredPreferences = {
   reminders: { enabled: true, leadMinutes: 5, useCalendarReminders: true, leaveInTime: true, sound: true },
   travel: { locations: [], defaultLocationId: null, modes: ["transit", "drive"], bufferMinutes: 5 },
+  ai: { provider: "off" },
   sessions: {
     enabled: true,
     eveningTime: "18:00",

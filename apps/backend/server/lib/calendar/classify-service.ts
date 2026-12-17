@@ -23,7 +23,7 @@ import { EventMappingService } from "./mappings-service";
 import type { MappingScope } from "./types";
 
 const CONCURRENCY = 6;
-/** Jev now and then answers in a shape the SDK refuses; a second ask clears it. */
+/** The model sometimes answers in a shape the SDK refuses; a second ask clears it. */
 const ATTEMPTS = 2;
 /** Enough for a full week inside the client's request timeout; the rest are asked about next time. */
 const MAX_PER_RUN = 36;

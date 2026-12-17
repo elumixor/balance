@@ -147,7 +147,7 @@ export function judge(
   return { choice, probability, confidence, filed };
 }
 
-/** The confidence Jev reports per question, under its own key in the provider metadata. */
+/** The confidence Mo reports per question, under its own key in the provider metadata. */
 export function confidenceOf(metadata: unknown, question: string): number | null {
   const value = (metadata as { typesafe?: { confidence?: Record<string, unknown> } } | undefined)?.typesafe
     ?.confidence?.[question];

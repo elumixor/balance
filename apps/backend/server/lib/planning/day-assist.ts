@@ -58,7 +58,7 @@ their activities. Plain words, second person, no exclamation marks, no coaching 
 Never invent an activity id, and never place a block over one already on the calendar. You propose;
 the person decides.`;
 
-export function assistDayPlan(input: DayPlanAssistInput): Promise<DayPlanAssist | null> {
+export function assistDayPlan(userId: string, input: DayPlanAssistInput): Promise<DayPlanAssist | null> {
   const existing = input.existing.map((e) => `- ${e.start}–${e.end} ${e.title}`).join("\n") || "nothing yet";
   const activities = input.activities.map((a) => `- ${a.id} · ${a.name} · ${a.categories}`).join("\n") || "none";
   const answers =
@@ -78,5 +78,5 @@ ${activities}
 Propose realistic block times (HH:mm, 24h) covering what they described. Leave the rest of the day
 open rather than padding it, and don't overlap the fixed events above or your own blocks. ${ask_}`;
 
-  return ask({ schema: dayPlanAssistSchema, system: SYSTEM, prompt });
+  return ask(userId, { schema: dayPlanAssistSchema, system: SYSTEM, prompt });
 }

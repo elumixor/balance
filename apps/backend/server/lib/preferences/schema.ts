@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TRAVEL_MODES } from "~/lib/travel";
+import { TRAVEL_MODES } from "~/lib/travel/types";
 
 /** The shapes of the app's own preferences — what a row holds and what a patch may name. */
 
@@ -113,7 +113,10 @@ export const accountsSchema = z.object({
   aliases: z.record(z.string().max(80), z.string().trim().max(60)),
 });
 
+export const aiSchema = z.object({ provider: z.enum(["openai", "claude", "off"]) });
+
 const preferencesSchema = z.object({
+  ai: aiSchema,
   reminders: remindersSchema,
   travel: travelSchema,
   sessions: sessionsSchema,
@@ -126,6 +129,7 @@ export type Preferences = z.infer<typeof preferencesSchema>;
 
 /** One section at a time, one setting at a time, both partial — what `PATCH /preferences` takes. */
 export const preferencesPatchFields = {
+  ai: aiSchema.optional(),
   reminders: remindersSchema.partial().optional(),
   travel: travelSchema.partial().optional(),
   sessions: sessionsSchema.partial().optional(),

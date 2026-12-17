@@ -137,12 +137,14 @@
       <PopoverItem label="Add a place" onclick={() => start("adding")}>
         {#snippet icon()}<Plus size={15} class="text-fg-muted" />{/snippet}
       </PopoverItem>
-      <PopoverItem
-        label={guessing ? "Guessing…" : nothingGuessed ? "Nothing to guess here" : "Guess"}
-        onclick={() => void guess(close)}
-      >
-        {#snippet icon()}<Sparkles size={15} class="text-fg-muted" />{/snippet}
-      </PopoverItem>
+      {#if preferences.aiProvider !== "off"}
+        <PopoverItem
+          label={guessing ? "Guessing…" : nothingGuessed ? "Nothing to guess here" : "Guess"}
+          onclick={() => void guess(close)}
+        >
+          {#snippet icon()}<Sparkles size={15} class="text-fg-muted" />{/snippet}
+        </PopoverItem>
+      {/if}
     {:else if mode === "typing"}
       <div class="space-y-2 p-2">
         <AddressField

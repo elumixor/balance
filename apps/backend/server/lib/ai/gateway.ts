@@ -3,17 +3,18 @@ import { createGateway } from "@ai-sdk/gateway";
 import { APICallError, generateText, type LanguageModel, Output } from "ai";
 import type { z } from "zod";
 import { env } from "~/lib/env";
+import { PreferencesService } from "~/lib/preferences/service";
 import { captureError } from "~/lib/telemetry";
 
 /**
- * The one model the API talks to, and the one way it asks.
+ * Optional reminder copy, planning and location suggestions. Event classification is independent.
  *
  * Every ask is a proposal — words for a reminder, a plan for a block — and every screen that
  * asks already draws itself without an answer. So a model that is down, slow or rate-limited
  * costs nobody anything: the failure is reported, because silence is how a dead key goes
  * unnoticed for a month, and the caller gets null and carries on.
  *
- * An ask goes to Anthropic directly first, on the account's monthly API credits, and to the
+ * A Claude request goes to Anthropic directly first, on the account's monthly API credits, and to the
  * gateway when there is no credits key or Anthropic refuses it (spent credits, a revoked key).
  */
 const DIRECT_MODEL = "claude-sonnet-5-5";
@@ -26,7 +27,9 @@ const NO_CREDITS = "credit balance is too low";
 const direct = env.ANTHROPIC_CREDITS_API_KEY
   ? createAnthropic({ apiKey: env.ANTHROPIC_CREDITS_API_KEY })(DIRECT_MODEL)
   : null;
-const gateway = createGateway({ apiKey: env.AI_GATEWAY_API_KEY })(GATEWAY_MODEL);
+const models = createGateway({ apiKey: env.AI_GATEWAY_API_KEY });
+const gateway = models(GATEWAY_MODEL);
+const astra = models("openai/gpt-6.3-astra");
 
 type Ask<T> = { schema: z.ZodType<T>; system: string; prompt: string };
 
@@ -41,8 +44,11 @@ async function generate<T>(model: LanguageModel, { schema, ...prompt }: Ask<T>) 
   return output;
 }
 
-export async function ask<T>(options: Ask<T>): Promise<T | null> {
+export async function ask<T>(userId: string, options: Ask<T>): Promise<T | null> {
   try {
+    const { provider } = (await new PreferencesService(userId).get()).ai;
+    if (provider === "off") return null;
+    if (provider === "openai") return await generate(astra, options);
     if (!direct) return await generate(gateway, options);
     try {
       return await generate(direct, options);

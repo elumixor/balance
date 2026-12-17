@@ -35,12 +35,12 @@ destination: answer with that place, as an address or a place name that Google M
 taken from the event's own words. When the destination is one of the person's saved places, answer
 with that place's exact address. Never invent a place the event does not name.`;
 
-export function guessEndPlace(input: EndPlaceInput): Promise<EndPlaceGuess | null> {
+export function guessEndPlace(userId: string, input: EndPlaceInput): Promise<EndPlaceGuess | null> {
   const places = input.places.map((p) => `- ${p.label}: ${p.address}`).join("\n") || "none";
   const prompt = `Event: "${input.title}"
 Location: ${input.location ?? "none"}
 Notes: "${input.description || "none"}"
 Saved places (name: address):
 ${places}`;
-  return ask({ schema: endPlaceGuessSchema, system: SYSTEM, prompt });
+  return ask(userId, { schema: endPlaceGuessSchema, system: SYSTEM, prompt });
 }

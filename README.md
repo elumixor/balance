@@ -18,6 +18,8 @@ task it is for by link (`https://keep.desk.atmagaming.com/p/<id>`, the `urn` on 
 
 Live at https://balance.desk.atmagaming.com (part of the desk suite), served by Devkit Cloud.
 
+Mo (`modaic/mo`) categorizes unfiled calendar events. Settings → Assistants defaults to Mo only. Enabling Claude or OpenAI adds day-plan proposals, generated reminder text and destination guesses. OpenAI uses paid AI Gateway credits.
+
 The API also speaks the Model Context Protocol at `/mcp`, so Claude can read and write a week
 directly — see [Connecting an assistant (MCP)](#connecting-an-assistant-mcp).
 

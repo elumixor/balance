@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { preferences } from "$lib/account/preferences.svelte";
   import { Button, Field } from "$lib/components";
   import { API_BASE_URL } from "$lib/core/api";
   import { store } from "$lib/core/store.svelte";
@@ -74,6 +75,22 @@
     return days === 1 ? "Used yesterday." : `Used ${days} days ago.`;
   }
 </script>
+
+<SettingsGroup title="AI provider">
+  <SettingRow icon={Bot} label="Planning and suggestions"
+    note="Mo categorizes events. Choose a model for day plans, reminder wording and destinations. OpenAI uses paid AI Gateway credits.">
+    <select aria-label="AI provider" class="rounded-lg border border-current/20 bg-transparent px-3 py-2 text-sm"
+      value={preferences.aiProvider}
+      onchange={(e) => {
+        const value = e.currentTarget.value;
+        if (value === "openai" || value === "claude" || value === "off") preferences.setAI(value);
+      }}>
+      <option value="off">Mo only</option>
+      <option value="openai">GPT-6.3 Astra</option>
+      <option value="claude">Claude Sonnet 5.5</option>
+    </select>
+  </SettingRow>
+</SettingsGroup>
 
 <SettingsGroup title="Assistants">
   <div class="space-y-1">

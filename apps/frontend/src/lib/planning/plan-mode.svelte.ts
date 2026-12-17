@@ -1,4 +1,5 @@
 import { goto } from "$app/navigation";
+import { preferences } from "$lib/account/preferences.svelte";
 import { weekKey } from "$lib/calendar/dates";
 import type { CalendarWeek } from "$lib/calendar/types";
 import type { Cached } from "$lib/core/cache.svelte";
@@ -107,7 +108,7 @@ class PlanMode {
     this.weeklyAward = options.weeklyAward ?? 0;
     this.error = null;
     this.awarded = null;
-    this.showAssist = true;
+    this.showAssist = preferences.aiProvider !== "off";
     void goto(`/calendar?plan=${options.day}`);
   }
 

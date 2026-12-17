@@ -36,6 +36,7 @@ import { updatePreferences } from "./queries";
 const SAVE_DELAY_MS = 500;
 
 interface PreferencesPatch {
+  ai?: StoredPreferences["ai"];
   reminders?: Partial<RemindersPrefs>;
   travel?: Partial<TravelPrefs>;
   sessions?: Partial<SessionsPrefs>;
@@ -51,6 +52,15 @@ class Preferences {
 
   get #value(): StoredPreferences {
     return store.preferences.value ?? DEFAULT_PREFERENCES;
+  }
+
+  get aiProvider() {
+    return this.#value.ai?.provider ?? "off";
+  }
+
+  setAI(provider: StoredPreferences["ai"]["provider"]) {
+    this.#apply({ ai: { provider } });
+    this.flush();
   }
 
   get reminders(): RemindersPrefs {
@@ -218,6 +228,7 @@ class Preferences {
     const current = this.#value;
     store.preferences.set({
       ...current,
+      ai: patch.ai ?? current.ai,
       reminders: { ...current.reminders, ...patch.reminders },
       travel: { ...current.travel, ...patch.travel },
       sessions: { ...current.sessions, ...patch.sessions },
@@ -228,6 +239,7 @@ class Preferences {
     });
 
     this.#pending = {
+      ...(patch.ai && { ai: patch.ai }),
       reminders: { ...this.#pending.reminders, ...patch.reminders },
       travel: { ...this.#pending.travel, ...patch.travel },
       sessions: { ...this.#pending.sessions, ...patch.sessions },

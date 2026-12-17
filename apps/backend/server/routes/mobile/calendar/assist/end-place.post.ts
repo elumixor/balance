@@ -15,8 +15,8 @@ export default authed(
       places: z.array(z.object({ label: z.string().max(200), address: z.string().max(500) })).max(MAX_PLACES),
     },
   },
-  async ({ body }) => {
-    const suggestion = await guessEndPlace(body);
+  async ({ body, user }) => {
+    const suggestion = await guessEndPlace(user.id, body);
     return suggestion ? { available: true as const, suggestion } : { available: false as const, suggestion: null };
   },
 );

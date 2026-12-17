@@ -104,7 +104,7 @@ block that counts as nothing — it becomes buffer time first, the same rule the
 
 A grey block files itself when the answer is obvious. Once a week has been drawn the device asks
 `POST /mobile/calendar/classify` about it, once a session, and `calendar/classify-service.ts` hands
-each event that counts as nothing — a series once for all of it — to Jev (`typesafe-ai/jev`, a
+each event that counts as nothing — a series once for all of it — to Mo (`modaic/mo`, a
 decision model over the AI Gateway, `lib/ai/decision.ts`): spheres as the
 options with "none" first, the event's words and shape as the state, and the person's own filings
 of similar titles as precedent. A sure answer (`THRESHOLDS` in `classify.ts`, pure and tested)
